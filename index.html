@@ -30,6 +30,7 @@
   }
 
   #equation-app * { box-sizing: border-box; }
+  #equation-app [hidden] { display: none !important; }
 
   #equation-app .eq-wrap {
     width: 100%;
@@ -436,27 +437,101 @@
     <div class="eq-grid">
       <aside class="eq-card eq-settings">
         <div class="eq-field">
-          <span class="eq-label">Operations</span>
+          <span class="eq-label">Practice type</span>
           <div class="eq-choice-row">
-            <button type="button" class="eq-choice active" data-operation="addition">+ Addition</button>
-            <button type="button" class="eq-choice" data-operation="subtraction">− Subtraction</button>
-            <button type="button" class="eq-choice" data-operation="multiplication">× Multiplication</button>
-            <button type="button" class="eq-choice" data-operation="division">÷ Division</button>
+            <button type="button" class="eq-choice active" data-practice="numeric">123&nbsp; Numeric equations</button>
+            <button type="button" class="eq-choice" data-practice="algebra">x&nbsp; Solve for x</button>
           </div>
-          <div class="eq-help">Select one or more operations.</div>
         </div>
 
-        <div class="eq-field">
-          <label class="eq-label" for="eq-max-number">Numbers up to</label>
-          <input id="eq-max-number" type="number" value="3" min="1" max="999" inputmode="numeric">
-          <div class="eq-help">For addition and subtraction, equations stay within this level. For multiplication and division, this controls the factors/divisors and whole-number quotients.</div>
+        <div id="eq-numeric-controls">
+          <div class="eq-field">
+            <span class="eq-label">Equation style</span>
+            <div class="eq-question-row">
+              <button type="button" class="eq-choice active" data-style="answer">Answer</button>
+              <button type="button" class="eq-choice" data-style="first">First number</button>
+              <button type="button" class="eq-choice" data-style="second">Second number</button>
+              <button type="button" class="eq-choice" data-style="mixed">Mixed</button>
+            </div>
+            <div class="eq-help">Choose which part of the equation should be missing.</div>
+          </div>
+
+          <div class="eq-field">
+            <span class="eq-label">Include operations</span>
+            <div class="eq-choice-row">
+              <button type="button" class="eq-choice active" data-operation="addition">+ Addition</button>
+              <button type="button" class="eq-choice" data-operation="subtraction">− Subtraction</button>
+              <button type="button" class="eq-choice" data-operation="multiplication">× Multiplication</button>
+              <button type="button" class="eq-choice" data-operation="division">÷ Division</button>
+            </div>
+            <div class="eq-help">Select one or more operations.</div>
+          </div>
+
+          <div class="eq-field">
+            <label class="eq-label" for="eq-max-number">Numbers up to</label>
+            <input id="eq-max-number" type="number" value="3" min="1" inputmode="numeric">
+            <div class="eq-help">For addition and subtraction, values stay within this level. For multiplication and division, this controls operand and quotient magnitude.</div>
+          </div>
+
+          <div class="eq-field">
+            <span class="eq-label">Include zero</span>
+            <div class="eq-choice-row">
+              <button type="button" class="eq-choice" data-zero="yes">Yes</button>
+              <button type="button" class="eq-choice active" data-zero="no">No</button>
+            </div>
+          </div>
+
+          <div class="eq-field">
+            <span class="eq-label">Include negative numbers</span>
+            <div class="eq-choice-row">
+              <button type="button" class="eq-choice" data-numeric-negative="yes">Yes</button>
+              <button type="button" class="eq-choice active" data-numeric-negative="no">No</button>
+            </div>
+          </div>
         </div>
 
-        <div class="eq-field">
-          <span class="eq-label">Include zero</span>
-          <div class="eq-choice-row">
-            <button type="button" class="eq-choice" data-zero="yes">Yes</button>
-            <button type="button" class="eq-choice active" data-zero="no">No</button>
+        <div id="eq-algebra-controls" hidden>
+          <div class="eq-field">
+            <span class="eq-label">Equation type</span>
+            <div class="eq-question-row">
+              <button type="button" class="eq-choice active" data-algebra-type="one">One step</button>
+              <button type="button" class="eq-choice" data-algebra-type="two">Two step</button>
+              <button type="button" class="eq-choice" data-algebra-type="square">x²</button>
+              <button type="button" class="eq-choice" data-algebra-type="mixed">Mixed</button>
+            </div>
+          </div>
+
+          <div class="eq-field">
+            <span class="eq-label">Include operations</span>
+            <div class="eq-question-row">
+              <button type="button" class="eq-choice active" data-algebra-op="add">+</button>
+              <button type="button" class="eq-choice active" data-algebra-op="sub">−</button>
+              <button type="button" class="eq-choice active" data-algebra-op="mul">×</button>
+              <button type="button" class="eq-choice active" data-algebra-op="div">÷</button>
+            </div>
+            <div class="eq-help">Choose one or more operations. Two-step equations use multiplication with addition or subtraction. x² creates square equations with whole-number roots.</div>
+          </div>
+
+          <div class="eq-field">
+            <label class="eq-label" for="eq-algebra-max">Value of x up to</label>
+            <input id="eq-algebra-max" type="number" value="10" min="1" inputmode="numeric">
+            <div class="eq-help">For linear equations, x stays within this level. For x² equations, the root magnitude stays within this level.</div>
+          </div>
+
+          <div class="eq-field">
+            <span class="eq-label">Include zero</span>
+            <div class="eq-choice-row">
+              <button type="button" class="eq-choice" data-algebra-zero="yes">Yes</button>
+              <button type="button" class="eq-choice active" data-algebra-zero="no">No</button>
+            </div>
+          </div>
+
+          <div class="eq-field">
+            <span class="eq-label">Include negative numbers</span>
+            <div class="eq-choice-row">
+              <button type="button" class="eq-choice" data-negative="yes">Yes</button>
+              <button type="button" class="eq-choice active" data-negative="no">No</button>
+            </div>
           </div>
         </div>
 
@@ -467,17 +542,6 @@
             <button type="button" class="eq-choice active" data-repeat="no">No</button>
           </div>
           <div class="eq-help">Turn this on if you want more questions than the current settings can create uniquely.</div>
-        </div>
-
-        <div class="eq-field">
-          <span class="eq-label">Equation style</span>
-          <div class="eq-question-row">
-            <button type="button" class="eq-choice active" data-style="answer">Answer</button>
-            <button type="button" class="eq-choice" data-style="first">First number</button>
-            <button type="button" class="eq-choice" data-style="second">Second number</button>
-            <button type="button" class="eq-choice" data-style="mixed">Mixed</button>
-          </div>
-          <div class="eq-help">Choose which part of the equation should be missing.</div>
         </div>
 
         <div class="eq-field">
@@ -501,7 +565,7 @@
 
         <div class="eq-result-head">
           <div>
-            <h2>Today's equations</h2>
+            <h2 id="eq-result-title">Today's equations</h2>
             <div id="eq-meta" class="eq-meta">Choose your settings and generate.</div>
           </div>
 
@@ -539,15 +603,30 @@
   app.dataset.initialized = "true";
 
   const state = {
+    practiceType: "numeric",
     operations: new Set(["addition"]),
     includeZero: false,
+    includeNumericNegative: false,
     allowRepetition: false,
     equationStyle: "answer",
+    algebraType: "one",
+    algebraOperations: new Set(["add", "sub", "mul", "div"]),
+    includeAlgebraZero: false,
+    includeNegative: false,
     count: 30
   };
 
+  const practiceButtons = app.querySelectorAll("[data-practice]");
+  const numericControls = app.querySelector("#eq-numeric-controls");
+  const algebraControls = app.querySelector("#eq-algebra-controls");
+  const algebraTypeButtons = app.querySelectorAll("[data-algebra-type]");
+  const algebraOpButtons = app.querySelectorAll("[data-algebra-op]");
+  const negativeButtons = app.querySelectorAll("[data-negative]");
+  const algebraMaxInput = app.querySelector("#eq-algebra-max");
   const operationButtons = app.querySelectorAll("[data-operation]");
   const zeroButtons = app.querySelectorAll("[data-zero]");
+  const numericNegativeButtons = app.querySelectorAll("[data-numeric-negative]");
+  const algebraZeroButtons = app.querySelectorAll("[data-algebra-zero]");
   const repeatButtons = app.querySelectorAll("[data-repeat]");
   const styleButtons = app.querySelectorAll("[data-style]");
   const countButtons = app.querySelectorAll("[data-count]");
@@ -556,6 +635,7 @@
   const customCount = app.querySelector("#eq-custom-count");
   const equationsEl = app.querySelector("#eq-equations");
   const metaEl = app.querySelector("#eq-meta");
+  const resultTitleEl = app.querySelector("#eq-result-title");
   const messageEl = app.querySelector("#eq-message");
   const generateBtn = app.querySelector("#eq-generate");
   const regenBtn = app.querySelector("#eq-regen");
@@ -587,6 +667,24 @@
     return `${q.operation}:${q.a}:${q.b}:${q.answer}`;
   }
 
+  function setExclusive(buttons, activeButton) {
+    buttons.forEach(b => b.classList.remove("active"));
+    activeButton.classList.add("active");
+  }
+
+  practiceButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      setExclusive(practiceButtons, button);
+      state.practiceType = button.dataset.practice;
+
+      const algebraMode = state.practiceType === "algebra";
+      numericControls.hidden = algebraMode;
+      algebraControls.hidden = !algebraMode;
+
+      generate();
+    });
+  });
+
   operationButtons.forEach(button => {
     button.addEventListener("click", () => {
       const op = button.dataset.operation;
@@ -599,45 +697,97 @@
         state.operations.add(op);
         button.classList.add("active");
       }
+
+      generate();
     });
   });
 
   zeroButtons.forEach(button => {
     button.addEventListener("click", () => {
-      zeroButtons.forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
+      setExclusive(zeroButtons, button);
       state.includeZero = button.dataset.zero === "yes";
+      generate();
+    });
+  });
+
+  numericNegativeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      setExclusive(numericNegativeButtons, button);
+      state.includeNumericNegative = button.dataset.numericNegative === "yes";
+      generate();
+    });
+  });
+
+  algebraTypeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      setExclusive(algebraTypeButtons, button);
+      state.algebraType = button.dataset.algebraType;
+      generate();
+    });
+  });
+
+  algebraOpButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const op = button.dataset.algebraOp;
+
+      if (state.algebraOperations.has(op)) {
+        if (state.algebraOperations.size === 1) return;
+        state.algebraOperations.delete(op);
+        button.classList.remove("active");
+      } else {
+        state.algebraOperations.add(op);
+        button.classList.add("active");
+      }
+
+      generate();
+    });
+  });
+
+  algebraZeroButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      setExclusive(algebraZeroButtons, button);
+      state.includeAlgebraZero = button.dataset.algebraZero === "yes";
+      generate();
+    });
+  });
+
+  negativeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      setExclusive(negativeButtons, button);
+      state.includeNegative = button.dataset.negative === "yes";
+      generate();
     });
   });
 
   repeatButtons.forEach(button => {
     button.addEventListener("click", () => {
-      repeatButtons.forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
+      setExclusive(repeatButtons, button);
       state.allowRepetition = button.dataset.repeat === "yes";
+      generate();
     });
   });
 
   styleButtons.forEach(button => {
     button.addEventListener("click", () => {
-      styleButtons.forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
+      setExclusive(styleButtons, button);
       state.equationStyle = button.dataset.style;
+      generate();
     });
   });
 
   countButtons.forEach(button => {
     button.addEventListener("click", () => {
-      countButtons.forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
+      setExclusive(countButtons, button);
 
       if (button.dataset.count === "custom") {
         customWrap.classList.add("show");
-        state.count = Number(customCount.value);
+        state.count = Math.max(1, Number(customCount.value || 1));
       } else {
         customWrap.classList.remove("show");
         state.count = Number(button.dataset.count);
       }
+
+      generate();
     });
   });
 
@@ -645,15 +795,75 @@
     state.count = Math.max(1, Number(customCount.value || 1));
   });
 
-  function buildPool(max, includeZero, operations) {
-    const min = includeZero ? 0 : 1;
+  customCount.addEventListener("change", generate);
+  maxNumberInput.addEventListener("change", generate);
+  algebraMaxInput.addEventListener("change", generate);
+
+  generateBtn.addEventListener("click", generate);
+  regenBtn.addEventListener("click", generate);
+  copyBtn.addEventListener("click", copyEquations);
+
+  pdfOpenBtn.addEventListener("click", () => {
+    if (!currentEquations.length) {
+      setMessage("Generate some equations first.", "error");
+      return;
+    }
+    pdfPanel.hidden = false;
+    pdfPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  pdfCancelBtn.addEventListener("click", () => {
+    pdfPanel.hidden = true;
+  });
+
+  pdfDownloadBtn.addEventListener("click", () => {
+    if (!currentEquations.length) {
+      setMessage("Generate some equations first.", "error");
+      return;
+    }
+
+    const blob = createSimplePdf({
+      paper: pdfPaper.value,
+      orientation: pdfOrientation.value,
+      title: pdfTitle.value.trim(),
+      name: pdfName.value.trim(),
+      date: pdfDate.value.trim(),
+      answers: pdfAnswers.checked
+    });
+
+    const safeTitle = (pdfTitle.value.trim() || "math-practice")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    downloadBlob(blob, `${safeTitle || "math-practice"}.pdf`);
+    setMessage("PDF created.", "info");
+  });
+
+
+
+  function buildPool(max, includeZero, operations, includeNegative) {
+    const minValue = includeNegative ? -max : (includeZero ? 0 : 1);
+    const maxValue = max;
     const pool = [];
 
+    const allowed = [];
+    for (let n = minValue; n <= maxValue; n++) {
+      if (!includeZero && n === 0) continue;
+      allowed.push(n);
+    }
+
+    const allowedResult = (n) => {
+      if (n < minValue || n > maxValue) return false;
+      if (!includeZero && n === 0) return false;
+      return true;
+    };
+
     if (operations.has("addition")) {
-      for (let a = min; a <= max; a++) {
-        for (let b = min; b <= max; b++) {
+      for (const a of allowed) {
+        for (const b of allowed) {
           const answer = a + b;
-          if (answer <= max) {
+          if (allowedResult(answer)) {
             pool.push({ a, b, symbol: "+", answer, operation: "addition" });
           }
         }
@@ -661,41 +871,33 @@
     }
 
     if (operations.has("subtraction")) {
-      for (let a = min; a <= max; a++) {
-        for (let b = min; b <= max; b++) {
+      for (const a of allowed) {
+        for (const b of allowed) {
           const answer = a - b;
-          if (answer < 0) continue;
-          if (!includeZero && answer === 0) continue;
-          if (answer > max) continue;
-
-          pool.push({ a, b, symbol: "−", answer, operation: "subtraction" });
+          if (allowedResult(answer)) {
+            pool.push({ a, b, symbol: "−", answer, operation: "subtraction" });
+          }
         }
       }
     }
 
     if (operations.has("multiplication")) {
-      for (let a = min; a <= max; a++) {
-        for (let b = min; b <= max; b++) {
+      for (const a of allowed) {
+        for (const b of allowed) {
           const answer = a * b;
-
-          // Multiplication uses operand control:
-          // both factors stay within the chosen level.
           pool.push({ a, b, symbol: "×", answer, operation: "multiplication" });
         }
       }
     }
 
     if (operations.has("division")) {
-      // Division is generated from valid factor pairs so answers are always whole numbers.
-      // Divisor can never be zero.
-      const divisorMin = 1;
+      const divisors = allowed.filter(n => n !== 0);
+      const quotients = allowed;
 
-      for (let divisor = divisorMin; divisor <= max; divisor++) {
-        for (let quotient = min; quotient <= max; quotient++) {
+      for (const divisor of divisors) {
+        for (const quotient of quotients) {
           const dividend = divisor * quotient;
-
-          if (!includeZero && quotient === 0) continue;
-
+          if (!includeZero && dividend === 0) continue;
           pool.push({
             a: dividend,
             b: divisor,
@@ -707,6 +909,122 @@
       }
     }
 
+    return pool;
+  }
+
+  function buildAlgebraPool(max, type, operations, includeNegative, includeZero) {
+    const pool = [];
+    const seen = new Set();
+    const xMin = includeNegative ? -max : (includeZero ? 0 : 1);
+    const xMax = max;
+
+    function addEquation(display, answer, kind) {
+      const key = `${display}|${answer}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      pool.push({
+        operation: "algebra",
+        algebra: true,
+        display,
+        answer,
+        algebraKind: kind
+      });
+    }
+
+    function oneStep() {
+      for (let x = xMin; x <= xMax; x++) {
+        if (!includeNegative && x < 0) continue;
+        if (!includeZero && x === 0) continue;
+
+        if (operations.has("add")) {
+          for (let a = 1; a <= max; a++) {
+            const c = x + a;
+            if (!includeNegative && c < 0) continue;
+            addEquation(`x + ${a} = ${c}`, x, "one");
+          }
+        }
+
+        if (operations.has("sub")) {
+          for (let a = 1; a <= max; a++) {
+            const c = x - a;
+            if (!includeNegative && c < 0) continue;
+            addEquation(`x - ${a} = ${c}`, x, "one");
+          }
+        }
+
+        if (operations.has("mul")) {
+          for (let a = 2; a <= max; a++) {
+            const c = a * x;
+            if (!includeNegative && c < 0) continue;
+            addEquation(`${a}x = ${c}`, x, "one");
+          }
+        }
+
+        if (operations.has("div")) {
+          for (let a = 2; a <= max; a++) {
+            const c = x * a;
+            if (!includeNegative && c < 0) continue;
+            addEquation(`${c} ÷ ${a} = x`, x, "one");
+          }
+        }
+      }
+    }
+
+    function twoStep() {
+      for (let x = xMin; x <= xMax; x++) {
+        for (let a = 2; a <= max; a++) {
+          for (let b = 1; b <= max; b++) {
+            const plus = a * x + b;
+            const minus = a * x - b;
+
+            if (includeNegative || plus >= 0) {
+              addEquation(`${a}x + ${b} = ${plus}`, x, "two");
+            }
+            if (includeNegative || minus >= 0) {
+              addEquation(`${a}x - ${b} = ${minus}`, x, "two");
+            }
+          }
+        }
+      }
+    }
+
+    function squareStep() {
+      for (let root = includeZero ? 0 : 1; root <= max; root++) {
+        const rootSquared = root * root;
+
+        addEquation(`x² = ${rootSquared}`, root, "square");
+
+        for (let a = 2; a <= max; a++) {
+          addEquation(`${a}x² = ${a * rootSquared}`, root, "square");
+        }
+
+        for (let b = 1; b <= max; b++) {
+          addEquation(`x² + ${b} = ${rootSquared + b}`, root, "square");
+
+          const minusValue = rootSquared - b;
+          if (includeNegative || minusValue >= 0) {
+            addEquation(`x² - ${b} = ${minusValue}`, root, "square");
+          }
+        }
+
+        for (let a = 2; a <= max; a++) {
+          for (let b = 1; b <= max; b++) {
+            const base = a * rootSquared;
+
+            addEquation(`${a}x² + ${b} = ${base + b}`, root, "square");
+
+            const minusValue = base - b;
+            if (includeNegative || minusValue >= 0) {
+              addEquation(`${a}x² - ${b} = ${minusValue}`, root, "square");
+            }
+          }
+        }
+      }
+    }
+
+    if (type === "one" || type === "mixed") oneStep();
+    if (type === "two" || type === "mixed") twoStep();
+    if (type === "square" || type === "mixed") squareStep();
     return pool;
   }
 
@@ -769,13 +1087,78 @@
     return selected;
   }
 
+  function numericHasNegative(q) {
+    return Number(q.a) < 0 || Number(q.b) < 0 || Number(q.answer) < 0;
+  }
+
+  function selectNumericEquations(pool, count, operations, allowRepetition, includeNegative) {
+    if (!includeNegative) {
+      return balancedSelection(pool, count, operations, allowRepetition);
+    }
+
+    const negativePool = pool.filter(numericHasNegative);
+    const nonNegativePool = pool.filter(q => !numericHasNegative(q));
+
+    // If the chosen settings cannot create negative equations, fall back normally.
+    if (!negativePool.length) {
+      return balancedSelection(pool, count, operations, allowRepetition);
+    }
+
+    // Make negative-number practice visible rather than merely possible.
+    // Aim for roughly half the set containing at least one negative value.
+    const negativeTarget = Math.ceil(count / 2);
+    const nonNegativeTarget = count - negativeTarget;
+
+    function takeFrom(source, wanted, canRepeat) {
+      if (!source.length || wanted <= 0) return [];
+
+      if (!canRepeat) {
+        return shuffle(source).slice(0, Math.min(wanted, source.length));
+      }
+
+      const out = [];
+      while (out.length < wanted) {
+        const batch = shuffle(source);
+        out.push(...batch.slice(0, wanted - out.length));
+      }
+      return out;
+    }
+
+    let selected = [
+      ...takeFrom(negativePool, negativeTarget, allowRepetition),
+      ...takeFrom(nonNegativePool, nonNegativeTarget, allowRepetition)
+    ];
+
+    // Fill any remaining slots from the full valid pool.
+    if (selected.length < count) {
+      const remaining = count - selected.length;
+
+      if (allowRepetition) {
+        selected.push(...takeFrom(pool, remaining, true));
+      } else {
+        const used = new Set(selected.map(keyFor));
+        const leftovers = pool.filter(q => !used.has(keyFor(q)));
+        selected.push(...shuffle(leftovers).slice(0, remaining));
+      }
+    }
+
+    return shuffle(selected).slice(0, count);
+  }
+
   function chooseStyle() {
-    if (state.equationStyle !== "mixed") return state.equationStyle;
+    const selectedStyle = state.equationStyle;
+
+    if (selectedStyle === "answer") return "answer";
+    if (selectedStyle === "first") return "first";
+    if (selectedStyle === "second") return "second";
+
     const styles = ["answer", "first", "second"];
     return styles[Math.floor(Math.random() * styles.length)];
   }
 
   function formatEquation(q, style) {
+    if (q.algebra) return q.display;
+
     if (style === "first") {
       return `_____ ${q.symbol} ${q.b} = ${q.answer}`;
     }
@@ -796,7 +1179,7 @@
 
     const styledEquations = equations.map(q => ({
       ...q,
-      displayStyle: chooseStyle()
+      displayStyle: q.algebra ? "answer" : chooseStyle()
     }));
 
     currentEquations = styledEquations;
@@ -826,22 +1209,53 @@
 
   function getRequestedCount() {
     const activeCount = app.querySelector("[data-count].active");
-    if (activeCount?.dataset.count === "custom") {
-      return Math.max(1, Number(customCount.value || 1));
+
+    if (activeCount && activeCount.dataset.count === "custom") {
+      return Math.max(1, Number(customCount.value || state.count || 1));
     }
-    return Number(activeCount?.dataset.count || 30);
+
+    if (activeCount && activeCount.dataset.count) {
+      return Number(activeCount.dataset.count);
+    }
+
+    return Math.max(1, Number(state.count || 30));
   }
 
   function generate() {
     setMessage();
 
-    const max = clamp(Number(maxNumberInput.value || 1), 1, 999);
-    maxNumberInput.value = max;
+    resultTitleEl.textContent = state.practiceType === "algebra"
+      ? (state.algebraType === "square"
+          ? "Today's solve-for-x² equations"
+          : "Today's solve-for-x equations")
+      : "Today's equations";
 
     const requested = getRequestedCount();
     state.count = requested;
 
-    const pool = buildPool(max, state.includeZero, state.operations);
+    let max;
+    let pool;
+
+    if (state.practiceType === "algebra") {
+      max = Math.max(1, Number(algebraMaxInput.value || 1));
+      algebraMaxInput.value = max;
+      pool = buildAlgebraPool(
+        max,
+        state.algebraType,
+        state.algebraOperations,
+        state.includeNegative,
+        state.includeAlgebraZero
+      );
+    } else {
+      max = clamp(Number(maxNumberInput.value || 1), 1, 999);
+      maxNumberInput.value = max;
+      pool = buildPool(
+        max,
+        state.includeZero,
+        state.operations,
+        state.includeNumericNegative
+      );
+    }
 
     if (requested >= 500) {
       setMessage(
@@ -861,7 +1275,24 @@
       return;
     }
 
-    currentEquations = balancedSelection(pool, requested, state.operations, state.allowRepetition);
+    currentEquations = state.practiceType === "algebra"
+      ? (state.allowRepetition
+          ? (() => {
+              const out = [];
+              while (out.length < requested) {
+                const batch = shuffle(pool);
+                out.push(...batch.slice(0, requested - out.length));
+              }
+              return out;
+            })()
+          : shuffle(pool).slice(0, Math.min(requested, pool.length)))
+      : selectNumericEquations(
+          pool,
+          requested,
+          state.operations,
+          state.allowRepetition,
+          state.includeNumericNegative
+        );
 
     if (requested > pool.length && !state.allowRepetition) {
       setMessage(
@@ -878,31 +1309,177 @@
 
     render(currentEquations);
 
-    const operationNames = {
-      addition: "Addition",
-      subtraction: "Subtraction",
-      multiplication: "Multiplication",
-      division: "Division"
-    };
+    if (state.practiceType === "algebra") {
+      const typeLabel = { one: "One step", two: "Two step", square: "x²", mixed: "Mixed" }[state.algebraType];
+      metaEl.textContent =
+        `Solve for x · ${typeLabel} · x up to ${max} · ${state.includeAlgebraZero ? "zero included" : "zero excluded"} · ${state.includeNegative ? "negatives allowed" : "no negatives"} · ${state.allowRepetition ? "repetition allowed" : "unique only"} · ${currentEquations.length} questions`;
+    } else {
+      const operationNames = {
+        addition: "Addition",
+        subtraction: "Subtraction",
+        multiplication: "Multiplication",
+        division: "Division"
+      };
 
-    const opText = [...state.operations]
-      .map(op => operationNames[op])
-      .join(" + ");
+      const opText = [...state.operations]
+        .map(op => operationNames[op])
+        .join(" + ");
 
-    metaEl.textContent =
-      `${opText} · up to ${max} · ${state.includeZero ? "zero included" : "zero excluded"} · ${state.allowRepetition ? "repetition allowed" : "unique only"} · ${state.equationStyle === "mixed" ? "mixed style" : state.equationStyle + " missing"} · ${currentEquations.length} questions`;
+      metaEl.textContent =
+        `${opText} · up to ${max} · ${state.includeZero ? "zero included" : "zero excluded"} · ${state.includeNumericNegative ? "negatives allowed" : "no negatives"} · ${state.allowRepetition ? "repetition allowed" : "unique only"} · ${state.equationStyle === "mixed" ? "mixed style" : state.equationStyle + " missing"} · ${currentEquations.length} questions`;
+    }
   }
 
 
-  function escapePdfText(value){return String(value).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/[^\x20-\x7E]/g,ch=>({"−":"-","×":"x","÷":"/"}[ch]||"?"));}
-  function downloadBlob(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  function buildPracticeLines(equations,answers){return equations.map((q,index)=>{const style=q.displayStyle||"answer";if(!answers)return `${index+1}. ${formatEquation(q,style)}`;return `${index+1}. ${q.a} ${q.symbol} ${q.b} = ${q.answer}`;});}
-  function createSimplePdf(options){
-    const sizes={a4:[595.28,841.89],letter:[612,792]};let [pageW,pageH]=sizes[options.paper]||sizes.a4;if(options.orientation==="landscape")[pageW,pageH]=[pageH,pageW];
-    const margin=42,top=46,bottom=42,headerSpace=70,columnGap=28,columns=2,fontSize=11,lineH=20;const usableH=pageH-top-bottom-headerSpace;const rowsPerCol=Math.max(1,Math.floor(usableH/lineH));const perPage=rowsPerCol*columns;const pages=[];
-    function buildPage(lines,isAnswerKey){let content="BT\n";const title=isAnswerKey?`${options.title||"Math Practice"} - Answer Key`:(options.title||"Math Practice");content+=`/F1 18 Tf\n${margin} ${pageH-top} Td\n(${escapePdfText(title)}) Tj\n`;if(!isAnswerKey){content+=`/F1 10 Tf\n0 -24 Td\n(${escapePdfText(options.name?`Name: ${options.name}`:"Name: ______________________________")}) Tj\n${pageW/2-margin-20} 0 Td\n(${escapePdfText(options.date?`Date: ${options.date}`:"Date: ____________________")}) Tj\n`;}content+="ET\n";lines.forEach((line,idx)=>{const col=Math.floor(idx/rowsPerCol),row=idx%rowsPerCol;const x=margin+col*((pageW-margin*2-columnGap)/2+columnGap);const y=pageH-top-headerSpace-row*lineH;content+=`BT\n/F1 ${fontSize} Tf\n${x} ${y} Td\n(${escapePdfText(line)}) Tj\nET\n`;});return content;}
-    const practice=buildPracticeLines(currentEquations,false);for(let i=0;i<practice.length;i+=perPage)pages.push({content:buildPage(practice.slice(i,i+perPage),false)});if(options.answers){const ans=buildPracticeLines(currentEquations,true);for(let i=0;i<ans.length;i+=perPage)pages.push({content:buildPage(ans.slice(i,i+perPage),true)});}
-    const objects=[];const addObj=body=>(objects.push(body),objects.length);const fontObj=addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");const pagesObj=addObj("");const pageNums=[];for(const page of pages){const stream=page.content;const contentObj=addObj(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);pageNums.push(addObj(`<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 ${fontObj} 0 R >> >> /Contents ${contentObj} 0 R >>`));}objects[pagesObj-1]=`<< /Type /Pages /Kids [${pageNums.map(n=>`${n} 0 R`).join(" ")}] /Count ${pageNums.length} >>`;const catalog=addObj(`<< /Type /Catalog /Pages ${pagesObj} 0 R >>`);let pdf="%PDF-1.4\n";const offsets=[0];objects.forEach((obj,i)=>{offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${obj}\nendobj\n`;});const xref=pdf.length;pdf+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;for(let i=1;i<=objects.length;i++)pdf+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";pdf+=`trailer\n<< /Size ${objects.length+1} /Root ${catalog} 0 R >>\nstartxref\n${xref}\n%%EOF`;return new Blob([pdf],{type:"application/pdf"});
+  function escapePdfText(value) {
+    return String(value)
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)")
+      .replace(/[^\x20-\x7E]/g, ch => {
+        const map = { "−": "-", "×": "x", "÷": "/", "²": "^2", "±": "+/-" };
+        return map[ch] || "?";
+      });
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function buildPdfLines(equations, answers) {
+    return equations.map((q, index) => {
+      if (!answers) {
+        return `${index + 1}. ${formatEquation(q, q.displayStyle || "answer")}`;
+      }
+
+      if (q.algebra) {
+        if (q.algebraKind === "square") {
+          return Math.abs(q.answer) === 0
+            ? `${index + 1}. ${q.display}    x = 0`
+            : `${index + 1}. ${q.display}    x = +/-${Math.abs(q.answer)}`;
+        }
+        return `${index + 1}. ${q.display}    x = ${q.answer}`;
+      }
+
+      return `${index + 1}. ${q.a} ${q.symbol} ${q.b} = ${q.answer}`;
+    });
+  }
+
+  function createSimplePdf(options) {
+    const sizes = {
+      a4: [595.28, 841.89],
+      letter: [612, 792]
+    };
+
+    let [pageW, pageH] = sizes[options.paper] || sizes.a4;
+    if (options.orientation === "landscape") {
+      [pageW, pageH] = [pageH, pageW];
+    }
+
+    const margin = 42;
+    const top = 46;
+    const bottom = 42;
+    const headerSpace = 70;
+    const columnGap = 28;
+    const fontSize = 11;
+    const lineH = 20;
+    const usableH = pageH - top - bottom - headerSpace;
+    const rowsPerCol = Math.max(1, Math.floor(usableH / lineH));
+    const perPage = rowsPerCol * 2;
+    const pages = [];
+
+    function buildPage(lines, answerKey) {
+      let content = "BT\n";
+      const title = answerKey
+        ? `${options.title || "Math Practice"} - Answer Key`
+        : (options.title || "Math Practice");
+
+      content += `/F1 18 Tf\n${margin} ${pageH - top} Td\n(${escapePdfText(title)}) Tj\n`;
+
+      if (!answerKey) {
+        content += `/F1 10 Tf\n0 -24 Td\n`;
+        content += `(${escapePdfText(options.name ? "Name: " + options.name : "Name: ______________________________")}) Tj\n`;
+        content += `${pageW / 2 - margin - 20} 0 Td\n`;
+        content += `(${escapePdfText(options.date ? "Date: " + options.date : "Date: ____________________")}) Tj\n`;
+      }
+
+      content += "ET\n";
+
+      lines.forEach((line, idx) => {
+        const col = Math.floor(idx / rowsPerCol);
+        const row = idx % rowsPerCol;
+        const x = margin + col * ((pageW - margin * 2 - columnGap) / 2 + columnGap);
+        const y = pageH - top - headerSpace - row * lineH;
+
+        content += `BT\n/F1 ${fontSize} Tf\n${x} ${y} Td\n(${escapePdfText(line)}) Tj\nET\n`;
+      });
+
+      return content;
+    }
+
+    const practice = buildPdfLines(currentEquations, false);
+    for (let i = 0; i < practice.length; i += perPage) {
+      pages.push({ content: buildPage(practice.slice(i, i + perPage), false) });
+    }
+
+    if (options.answers) {
+      const answers = buildPdfLines(currentEquations, true);
+      for (let i = 0; i < answers.length; i += perPage) {
+        pages.push({ content: buildPage(answers.slice(i, i + perPage), true) });
+      }
+    }
+
+    const objects = [];
+    const addObj = body => {
+      objects.push(body);
+      return objects.length;
+    };
+
+    const fontObj = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+    const pagesObj = addObj("");
+    const pageRefs = [];
+
+    for (const page of pages) {
+      const stream = page.content;
+      const contentObj = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+      const pageObj = addObj(
+        `<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+        `/Resources << /Font << /F1 ${fontObj} 0 R >> >> /Contents ${contentObj} 0 R >>`
+      );
+      pageRefs.push(pageObj);
+    }
+
+    objects[pagesObj - 1] =
+      `<< /Type /Pages /Kids [${pageRefs.map(n => `${n} 0 R`).join(" ")}] /Count ${pageRefs.length} >>`;
+
+    const catalogObj = addObj(`<< /Type /Catalog /Pages ${pagesObj} 0 R >>`);
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+
+    objects.forEach((obj, i) => {
+      offsets.push(pdf.length);
+      pdf += `${i + 1} 0 obj\n${obj}\nendobj\n`;
+    });
+
+    const xrefOffset = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+    for (let i = 1; i <= objects.length; i++) {
+      pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    }
+
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogObj} 0 R >>\n`;
+    pdf += `startxref\n${xrefOffset}\n%%EOF`;
+
+    return new Blob([pdf], { type: "application/pdf" });
   }
 
   async function copyEquations() {
@@ -929,12 +1506,6 @@
     }
   }
 
-  generateBtn.addEventListener("click", generate);
-  regenBtn.addEventListener("click", generate);
-  copyBtn.addEventListener("click", copyEquations);
-  pdfOpenBtn.addEventListener("click",()=>{if(!currentEquations.length){setMessage("Generate some equations first.","error");return;}pdfPanel.hidden=false;pdfPanel.scrollIntoView({behavior:"smooth",block:"nearest"});});
-  pdfCancelBtn.addEventListener("click",()=>{pdfPanel.hidden=true;});
-  pdfDownloadBtn.addEventListener("click",()=>{if(!currentEquations.length){setMessage("Generate some equations first.","error");return;}const blob=createSimplePdf({paper:pdfPaper.value,orientation:pdfOrientation.value,title:pdfTitle.value.trim(),name:pdfName.value.trim(),date:pdfDate.value.trim(),answers:pdfAnswers.checked});const safe=(pdfTitle.value.trim()||"math-practice").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");downloadBlob(blob,`${safe||"math-practice"}.pdf`);setMessage("PDF created.","info");});
 
   generate();
 })();
@@ -995,6 +1566,7 @@
     if (status) status.textContent = "Installed · available offline";
     if (installButton) installButton.style.display = "none";
   });
+
 })();
 </script>
 </body>
